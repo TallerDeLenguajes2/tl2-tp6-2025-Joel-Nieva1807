@@ -1,5 +1,5 @@
 ﻿using Microsoft.Data.Sqlite;
-string connectionString = "Data Source=base_test.db;";
+string connectionString = "Data Source=Tienda.db;"; //cadena de conexion para sqlite
 
 // Crear conexión a la base de datos
 using (SqliteConnection connection = new SqliteConnection(connectionString))
@@ -16,21 +16,21 @@ using (SqliteConnection connection = new SqliteConnection(connectionString))
     }
     
     // Insertar datos
-    string insertQuery = "INSERT INTO productos (nombre, precio) VALUES ('Manzana', 0.50), ('Banana', 0.30)";
+    /* string insertQuery = "INSERT INTO productos (Descripcion, Precio) VALUES ('cable', 0.50), ('luces Led', 0.30)";
             using (SqliteCommand insertCmd = new SqliteCommand(insertQuery, connection))
             {
                 insertCmd.ExecuteNonQuery();
-                Console.WriteLine("Datos insertados en la tabla 'productos'.");
-            }
+                Console.WriteLine("Datos insertados en la tabla 'productos'."); */
+           // }
     // Leer datos
-            string selectQuery = "SELECT * FROM productos";
+            string selectQuery = "SELECT * FROM presupuestos";
             using (SqliteCommand selectCmd = new SqliteCommand(selectQuery, connection))
             using (SqliteDataReader reader = selectCmd.ExecuteReader())
             {
                 Console.WriteLine("Datos en la tabla 'productos':");
                 while (reader.Read())
                 {
-                    Console.WriteLine($"ID: {reader["id"]}, Nombre: {reader["nombre"]}, Precio: {reader["precio"]}");
+                    Console.WriteLine($"ID: {reader["idPresupuesto"]}, Nombre: {reader["NombreDestinatario"]}, Precio: {reader["FechaCreacion"]}");
                 }
             }
 
