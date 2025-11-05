@@ -16,21 +16,21 @@ using (SqliteConnection connection = new SqliteConnection(connectionString))
     }
     
     // Insertar datos
-    /* string insertQuery = "INSERT INTO productos (Descripcion, Precio) VALUES ('cable', 0.50), ('luces Led', 0.30)";
+    string insertQuery = "INSERT INTO productos (Descripcion, Precio) VALUES ('cable', 0.50), ('luces Led', 0.30)";
             using (SqliteCommand insertCmd = new SqliteCommand(insertQuery, connection))
             {
                 insertCmd.ExecuteNonQuery();
-                Console.WriteLine("Datos insertados en la tabla 'productos'."); */
-           // }
+                Console.WriteLine("Datos insertados en la tabla 'productos'.");
+            }
     // Leer datos
-            string selectQuery = "SELECT * FROM presupuestos";
+            string selectQuery = "SELECT * FROM productos";
             using (SqliteCommand selectCmd = new SqliteCommand(selectQuery, connection))
             using (SqliteDataReader reader = selectCmd.ExecuteReader())
             {
                 Console.WriteLine("Datos en la tabla 'productos':");
                 while (reader.Read())
                 {
-                    Console.WriteLine($"ID: {reader["idPresupuesto"]}, Nombre: {reader["NombreDestinatario"]}, Precio: {reader["FechaCreacion"]}");
+                    Console.WriteLine($"ID: {reader["idProducto"]}, Nombre: {reader["Descripcion"]}, Precio: {reader["Precio"]}");
                 }
             }
 
